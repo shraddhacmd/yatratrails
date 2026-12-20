@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YatraTrails – Travel & Tour Booking</title>
+  <meta name="claude:search" content="YatraTrails is a demo travel and tour booking website for India. Visitors browse tour packages (Goa, Manali, Jaipur, Kerala, Ladakh and more), filter by category and budget, save trips to a wishlist, book with live price calculation and manage or cancel bookings. Teal and orange Bootstrap design with illustrated destination scenes; a student project, no real payments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg sticky-top main-nav">
+  <div class="container">
+    <a class="navbar-brand" href="#home"><i class="bi bi-compass-fill"></i> Yatra<span>Trails</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <i class="bi bi-list fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto ms-lg-4">
+        <li class="nav-item"><a class="nav-link" data-nav="home" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" data-nav="packages" data-fresh href="#packages">Tour Packages</a></li>
+        <li class="nav-item"><a class="nav-link" data-nav="contact" href="#contact">Contact &amp; Custom Trips</a></li>
+      </ul>
+      <div id="navUser" class="d-flex align-items-lg-center gap-2"></div>
+    </div>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="footer-brand"><i class="bi bi-compass-fill"></i> YatraTrails</div>
+        <p class="mb-2">Handpicked tour packages across India – beaches, mountains, palaces and adventure.</p>
+        <p class="small text-white-50 mb-0">This is a student demo project. No real bookings or payments are processed.</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h6>Explore</h6>
+        <ul class="list-unstyled small">
+          <li><a href="#packages" data-fresh>All packages</a></li>
+          <li><a href="#wishlist">My wishlist</a></li>
+          <li><a href="#bookings">My bookings</a></li>
+          <li><a href="#contact">Custom trip request</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-4">
+        <h6>Contact</h6>
+        <ul class="list-unstyled small">
+          <li><i class="bi bi-telephone"></i> +91 98765 43210</li>
+          <li><i class="bi bi-envelope"></i> info@yatratrails.com</li>
+          <li><i class="bi bi-clock"></i> Mon–Sat, 9 AM – 7 PM IST</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary">
+    <div class="small text-white-50 text-center">© 2026 YatraTrails</div>
+  </div>
+</footer>
+
+<!-- ===== LOGIN / SIGN UP MODAL ===== -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content auth-modal">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold">Welcome to YatraTrails</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-2">
+        <div id="authMsg" class="alert alert-warning py-2 small d-none"></div>
+        <ul class="nav nav-pills nav-fill auth-tabs mb-3" role="tablist">
+          <li class="nav-item"><button class="nav-link active" id="tabLogin" data-bs-toggle="pill" data-bs-target="#paneLogin" type="button">Log in</button></li>
+          <li class="nav-item"><button class="nav-link" id="tabSignup" data-bs-toggle="pill" data-bs-target="#paneSignup" type="button">Sign up</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="paneLogin">
+            <form id="loginForm" novalidate>
+              <div class="field mb-3"><label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email">
+                <div class="invalid-feedback"></div></div>
+              <div class="field mb-3"><label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="Your password" autocomplete="current-password">
+                <div class="invalid-feedback"></div></div>
+              <button class="btn btn-brand w-100">Log in</button>
+              <div class="demo-box mt-3">
+                <span><i class="bi bi-info-circle"></i> Demo account: <b>rahul@example.com</b> / <b>Rahul@123</b></span>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="useDemo">Fill it in</button>
+              </div>
+            </form>
+          </div>
+          <div class="tab-pane fade" id="paneSignup">
+            <form id="signupForm" novalidate>
+              <div class="field mb-3"><label class="form-label">Full name</label>
+                <input type="text" name="name" class="form-control" placeholder="Rahul Sharma" autocomplete="name">
+                <div class="invalid-feedback"></div></div>
+              <div class="field mb-3"><label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email">
+                <div class="invalid-feedback"></div></div>
+              <div class="row g-2">
+                <div class="col-sm-6 field mb-3"><label class="form-label">Password</label>
+                  <input type="password" name="password" class="form-control" placeholder="Min. 6 characters" autocomplete="new-password">
+                  <div class="invalid-feedback"></div></div>
+                <div class="col-sm-6 field mb-3"><label class="form-label">Confirm password</label>
+                  <input type="password" name="confirm" class="form-control" placeholder="Repeat password" autocomplete="new-password">
+                  <div class="invalid-feedback"></div></div>
+              </div>
+              <button class="btn btn-brand w-100">Create my account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CANCEL BOOKING MODAL ===== -->
+<div class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="bi bi-exclamation-triangle text-danger"></i> Cancel this booking?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="cancelBody"></div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Keep my booking</button>
+        <button type="button" class="btn btn-danger" id="confirmCancel">Yes, cancel booking</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
